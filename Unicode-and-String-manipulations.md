@@ -40,13 +40,20 @@ The most notable ones are present in:
   * OpenZFS
   * Linux and BSD FS
   * 
-  * Embedded sytems ?
+  * Embedded systems ?
 
 ## Questions
 
 1. What is the *State of Art* ?
 2. Which one is the best to Adopt ?
 3. Do we need to design and implement a new definitive Universal «Strings» libary ?
+
+## Benchmarking
+
+### Apple Swift Standard Library
+
+* [Swift](https://developer.apple.com/documentation/swift/string "Apple Developer Documentation")
+ ** see [Topics](https://developer.apple.com/documentation/swift/string#topics) for the conversion functions
 
 ## Back to the basics
 
@@ -81,7 +88,9 @@ ISO/IEC 10646:2017 = Unicode 10.0
  * HTTP headers : ASCII or [ISO-8859-1 Latin-1](https://en.wikipedia.org/wiki/ISO/IEC_8859-1)
  * Other systems: 8 bits ASCII or [ISO-8859-1 Latin-1](https://en.wikipedia.org/wiki/ISO/IEC_8859-1)
 
-### Ada 2012 Language Reference
+### Ada 2022 Language Reference
+
+[RTFM](http://www.ada-auth.org/standards/2xrm/html/RM-TOC.html "Ada Reference Manual \(Ada 202x Draft 32\)")
 
 #### RM§ 2.1 Character Set
 
@@ -162,4 +171,6 @@ A.4.11 String Encoding
 
 `package Ada.Strings.Text_Buffers`<br>
 >   (String, Wide_String, Wide_Wide_String)
+
+### GNAT/GCC Additional Libraries
 
