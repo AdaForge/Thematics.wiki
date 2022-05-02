@@ -13,24 +13,121 @@ type String is array(Positive range <>) of Character;
 type Wide_String is array(Positive range <>) of Wide_Character;
 type Wide_Wide_String is array(Positive range <>) of Wide_Wide_Character;
 
+package Ada.Strings.*_Bounded is
 type Bounded_String is private;
 type Bounded_Wide_String is private;
 type Bounded_Wide_Wide_String is private;
 
+package Ada.Strings.*_Unbounded is
 type Unbounded_String is private;
 type Unbounded_Wide_String is private;
 type Unbounded_Wide_Wide_String is private;
 
-subtype UTF_String is String;
-subtype UTF_8_String is String;
-subtype UTF_16_Wide_String is Wide_String;
+package Ada.Strings.UTF_Encoding is
+   type Encoding_Scheme is (UTF_8, UTF_16BE, UTF_16LE);
+   subtype UTF_String is String;
+   subtype UTF_8_String is String;
+   subtype UTF_16_Wide_String is Wide_String;
+
+Ada.Strings.UTF_Encoding.*Strings
+   function Convert
+     (Item          : String / Wide_String / Wide_String;
+      Input_Scheme  : Encoding_Scheme;
+      Output_Scheme : Encoding_Scheme;
+      Output_BOM    : Boolean  := False)
+      return UTF_String / TF_8_String / UTF_16_Wide_String;
+   function Encode 
+     (Item          : String / Wide_String / Wide_String;
+      Output_Scheme : Encoding_Scheme;
+      Output_BOM    : Boolean  := False)
+      return UTF_String / TF_8_String / UTF_16_Wide_String;
+   function Decode 
+     (Item          : UTF_String / TF_8_String / UTF_16_Wide_String)
+      return String / Wide_String / Wide_String
+
 ```
 
-## GNAT standard libraries extensions /LGPL3
+## GNAT standard libraries extensions © Free Software Foundation, Inc./LGPL3
 
 ```Ada
-type UTF_32 is range 0 .. 16#7FFF_FFFF#
---  So far, the only defined character codes are in 0 .. 16#01_FFFF#
+package Ada.Wide_Wide_Characters.Unicode is
+   function To_Lower_Case
+     (U : Wide_Wide_Character) 
+      return Wide_Wide_Character;
+   function To_Upper_Case
+     (U : Wide_Wide_Character)
+      return Wide_Wide_Character;
+
+package System.UTF_32 is
+   type UTF_32 is range 0 .. 16#7FFF_FFFF#
+   --  So far, the only defined character codes are in 0 .. 16#01_FFFF#
+   function UTF_32_To_Upper_Case (U : UTF_32) return UTF_32;
+   function UTF_32_To_Basic (U : UTF_32) return UTF_32;
+
+package System.WCh_Cnv is
+   type UTF_32_Code is range 0 .. 16#7FFF_FFFF#;
+   type UTF_32_String is array (Positive range <>) of UTF_32_Code;
+   function Char_Sequence_To_Wide_Char
+     (C  : Character;
+      EM : System.WCh_Con.WC_Encoding_Method) 
+      return Wide_Character;
+   function Char_Sequence_To_UTF_32
+     (C  : Character;
+      EM : System.WCh_Con.WC_Encoding_Method) 
+      return UTF_32_Code;
+   procedure Wide_Char_To_Char_Sequence
+     (WC : Wide_Character;
+      EM : System.WCh_Con.WC_Encoding_Method);
+   procedure UTF_32_To_Char_Sequence
+     (Val : UTF_32_Code;
+      EM  : System.WCh_Con.WC_Encoding_Method);
+
+package GNAT.Encode_UTF8_String is
+  new GNAT.Encode_String (System.WCh_Con.WCEM_UTF8);
+package GNAT.Decode_UTF8_String is
+  new GNAT.Decode_String (System.WCh_Con.WCEM_UTF8);
+
+package GNAT.Directory_Operations is
+   subtype Dir_Name_Str is String;
+```
+
+## UXString  © Pascal Pignard A. Kazakov  /LGPL2
+
+```Ada
+package UXStrings is
+   type Encoding_Scheme is (ASCII_7, Latin_1, UTF_8, UTF_16BE, UTF_16LE);
+   subtype ASCII_Character is Ada.Characters.Handling.ISO_646;
+   subtype ASCII_Character_Array is String with
+        Dynamic_Predicate => (for all Item of ASCII_Character_Array => Item in ASCII_Character);
+   subtype Latin_1_Character is Character;
+   subtype Latin_1_Character_Array is String;
+   subtype BMP_Character is Wide_Character;
+   subtype BMP_Character_Array is Wide_String;
+   subtype Unicode_Character is Wide_Wide_Character;
+   subtype Unicode_Character_Array is Wide_Wide_String;
+
+   subtype UTF_8_Character_Array is Ada.Strings.UTF_Encoding.UTF_String;
+   subtype UTF_16_Character_Array is Ada.Strings.UTF_Encoding.UTF_String;
+
+   type UXString is tagged private with
+      Constant_Indexing => Element,
+      Iterable          => (First => First, Next => Next, Has_Element => Has_Element, Element => Element),
+      String_Literal    => From_Unicode;
+   function To_UTF_8 
+     (Source : UXString; 
+      Output_BOM : Boolean := False) 
+      return UTF_8_Character_Array;
+   function From_UTF_8 (Source : UTF_8_Character_Array) return UXString;
+
+   function To_UTF_16
+     (Source : UXString; Output_Scheme : UTF_16_Encoding_Scheme; 
+      Output_BOM : Boolean := False)
+      return UTF_16_Character_Array;
+   function From_UTF_16 
+     (Source : UTF_16_Character_Array; 
+      Input_Scheme : UTF_16_Encoding_Scheme)
+      return UXString;
+
 ```
 
 ## dak_simple_components © Dmitry A. Kazakov
@@ -70,9 +167,7 @@ package Strings_Edit.UTF8.Map is
 
 ```
 
-## UXString  © Dmitry A. Kazakov  /LGPL2
-
-> aicwl -- Ada Industrial Control Widgets Library © Dmitry A. Kazakov /LGPL2
+## aicwl -- Ada Industrial Control Widgets Library © Dmitry A. Kazakov /LGPL2
 
 
 ```Ada
@@ -235,7 +330,7 @@ The most notable ones are present in:
 
 * GNAT standard libraries extensions
 * AdaCore GNATCOLL
-* MATRESKA
+* MATRESHKA
 * GNOGA
 * UXString
 * ...
