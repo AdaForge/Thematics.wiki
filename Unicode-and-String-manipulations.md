@@ -130,12 +130,12 @@ package UXStrings is
 
 ```
 
-## dak_simple_components © Dmitry A. Kazakov /LGPL2
+## DAK_simple_components © Dmitry A. Kazakov /LGPL2
 
-> aicwl -- Ada Industrial Control Widgets Library 
-> GNOGA
-> max_home_automation
-> Ada_GUI
+> aicwl -- Ada Industrial Control Widgets Library<br>
+> max_home_automation<br>
+> GNOGA<br>
+> Ada_GUI<br>
 
 
 
@@ -196,8 +196,8 @@ package Strings_Edit.UTF8.Map is
 
 ## xmlada © ACT-Europe /LGPL2 
 
-> gwindows/gnavi
-> VSS
+> gwindows/gnavi<br>
+> VSS<br>
 
 
 ```Ada
