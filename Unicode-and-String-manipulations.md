@@ -2,6 +2,51 @@
 
 All about «Strings» for I/O - input and output - with the *real* world.
 
+--- 
+
+# Short Story
+
+== Ada Language and Standard Libraries
+```Ada
+subtype UTF_String is String;
+subtype UTF_8_String is String;
+subtype UTF_16_Wide_String is Wide_String;
+```
+
+== GNAT standard libraries extensions
+```Ada
+type UTF_32 is range 0 .. 16#7FFF_FFFF#
+--  So far, the only defined character codes are in 0 .. 16#01_FFFF#
+
+package Ada.Wide_Wide_Characters.Unicode is
+-- folding functions as defined by section 1 of ISO/IEC 10646:2003
+function To_Lower_Case
+     (U : Wide_Wide_Character) return Wide_Wide_Character;
+function To_Upper_Case
+     (U : Wide_Wide_Character) return Wide_Wide_Character;
+
+package Ada.Strings.Wide_Wide_Unbounded.Wide_Wide_Text_IO is
+-- with optional argument File : Ada.Wide_Wide_Text_IO.File_Type;
+   function  Get_Line return Unbounded_Wide_Wide_String;
+   procedure Get_Line (Item : out Unbounded_Wide_Wide_String);
+   procedure Put (U : Unbounded_Wide_Wide_String);
+   procedure Put_Line (U    : Unbounded_Wide_Wide_String);
+```
+== AdaCore GNATCOLL
+```Ada
+```
+* MATRESKA
+```Ada
+```
+* GNOGA
+```Ada
+```
+* UXString
+```Ada
+```
+
+---
+
 ## Definitions
 
 «Strings» refer here as a user readable representation of text.
@@ -231,8 +276,40 @@ procedure Put_Line (File : File_Type; U : Unbounded_String)
 ### GNAT/GCC Additional Libraries
 
 ```Ada
+package Ada.Wide_Characters.Unicode
+package Ada.Wide_Wide_Characters.Unicode
+
+-- Latin_1, Latin_9
+package Ada.Characters.Wide_Latin_1
+package Ada.Characters.Wide_Wide_Latin_1
+
+package Ada.Characters.Wide_Latin_9
+package Ada.Characters.Wide_Wide_Latin_9
+
+-- UTF-8, UTF-32
+package GNAT.UTF_32 renames System.UTF_32
+
 package GNAT.Decode_UTF8_String
 package GNAT.Encode_UTF8_String
-package GNAT.UTF_32 renames System.UTF_32
+
+-- Spelling_Checker
 package GNAT.UTF_8_Spelling_Checker
+package GNAT.Wide_Spelling_Checker
+package GNAT.Wide_Wide_Spelling_Checker
+
+-- String_Split
+package GNAT.Wide_String_Split
+package GNAT.Wide_Wide_String_Split
+
+-- Unbounded Text_IO
+package Ada.Strings.Wide_Unbounded.Wide_Text_IO
+package Ada.Strings.Wide_Wide_Unbounded.Wide_Wide_Text_IO
+
+-- C_Streams
+package Ada.Wide_Text_IO.C_Streams
+package Ada.Wide_Wide_Text_IO.C_Streams
+
+-- Reset_Standard_Files
+package Ada.Wide_Text_IO.Reset_Standard_Files
+package Ada.Wide_Wide_Text_IO.Reset_Standard_Files
 ```
