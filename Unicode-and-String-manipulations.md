@@ -308,6 +308,8 @@ package Matreshka.Internals.Strings is
 
 ---
 
+# Analysis
+
 ## Definitions
 
 «Strings» refer here as a user readable representation of text.
