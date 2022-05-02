@@ -29,7 +29,7 @@ package Ada.Strings.UTF_Encoding is
    subtype UTF_8_String is String;
    subtype UTF_16_Wide_String is Wide_String;
 
-Ada.Strings.UTF_Encoding.*Strings
+package Ada.Strings.UTF_Encoding.*Strings
    function Convert
      (Item          : String / Wide_String / Wide_String;
       Input_Scheme  : Encoding_Scheme;
@@ -91,7 +91,7 @@ package GNAT.Directory_Operations is
    subtype Dir_Name_Str is String;
 ```
 
-## UXString  © Pascal Pignard A. Kazakov  /LGPL2
+## UXString  © Pascal Pignard /CeCILL V2.1
 
 ```Ada
 package UXStrings is
@@ -130,7 +130,33 @@ package UXStrings is
 
 ```
 
-## dak_simple_components © Dmitry A. Kazakov
+## dak_simple_components © Dmitry A. Kazakov /LGPL2
+
+> aicwl -- Ada Industrial Control Widgets Library 
+> GNOGA
+> max_home_automation
+> Ada_GUI
+
+
+
+```Ada
+package Strings_Edit.UTF8 is
+   type Code_Point is mod 2**32;
+   subtype UTF8_Code_Point is Code_Point range 0..16#10FFFF#;
+
+   procedure Get
+             (  Source  : String;
+                Pointer : in out Integer;
+                Value   : out UTF8_Code_Point
+             );
+   procedure Put
+             (  Destination : in out String;
+                Pointer     : in out Integer;
+                Value       : UTF8_Code_Point
+             );
+   function Image (Value : UTF8_Code_Point) return String;
+
+```
 
 ```Ada
 package Strings_Edit.UTF8.Map is
@@ -167,29 +193,12 @@ package Strings_Edit.UTF8.Map is
 
 ```
 
-## aicwl -- Ada Industrial Control Widgets Library © Dmitry A. Kazakov /LGPL2
 
+## xmlada © ACT-Europe /LGPL2 
 
-```Ada
-package Strings_Edit.UTF8 is
-   type Code_Point is mod 2**32;
-   subtype UTF8_Code_Point is Code_Point range 0..16#10FFFF#;
+> gwindows/gnavi
+> VSS
 
-   procedure Get
-             (  Source  : String;
-                Pointer : in out Integer;
-                Value   : out UTF8_Code_Point
-             );
-   procedure Put
-             (  Destination : in out String;
-                Pointer     : in out Integer;
-                Value       : UTF8_Code_Point
-             );
-   function Image (Value : UTF8_Code_Point) return String;
-
-```
-
-## gwindows/gnavi © ACT-Europe /LGPL2 
 
 ```Ada
 package Unicode is
@@ -245,16 +254,6 @@ package Unicode.CES.Utf8 is
       Cs    : Unicode.CCS.Character_Set := Unicode.CCS.Unicode_Character_Set;
       Order : Byte_Order := Default_Byte_Order) 
       return Utf8_String;
-```
-
-## AdaCore GNATCOLL
-
-```Ada
-```
-
-## GNOGA
-
-```Ada
 ```
 
 ## MATRESHKA © Vadim Godunko /≈MIT
