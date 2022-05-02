@@ -4,7 +4,7 @@ This is an Ada community Wiki.
 You will find here some common thematic one will encounter when developing apps in Ada.
 
 ## The thematics
-* 📬 Unicode and String manipulations in UTF-8, UTF-16, ...
+* 📬 [Unicode and String manipulations](https://github.com/AdaForge/Thematics/wiki/Unicode-and-String-manipulations) in UTF-8, UTF-16, ...
 * ✍️ OS System-calls and shell-alike scripting
 * ✍️ Data_Persistance
 * ✍️ UI - User Interface: The new challenge
