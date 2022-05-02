@@ -31,7 +31,7 @@ subtype UTF_16_Wide_String is Wide_String;
 ```Ada
 type UTF_32 is range 0 .. 16#7FFF_FFFF#
 --  So far, the only defined character codes are in 0 .. 16#01_FFFF#
-
+```
 
 ## dak_simple_components © Dmitry A. Kazakov
 
@@ -70,8 +70,9 @@ package Strings_Edit.UTF8.Map is
 
 ```
 
-## aicwl -- Ada Industrial Control Widgets Library © Dmitry A. Kazakov /LGPL2
 ## UXString  © Dmitry A. Kazakov  /LGPL2
+
+> aicwl -- Ada Industrial Control Widgets Library © Dmitry A. Kazakov /LGPL2
 
 
 ```Ada
@@ -96,6 +97,9 @@ package Strings_Edit.UTF8 is
 ## gwindows/gnavi © ACT-Europe /LGPL2 
 
 ```Ada
+package Unicode is
+   type Unicode_Char is mod 2**32;
+
 package Unicode.CES is
    subtype Byte_Sequence is String;
    type Byte_Order is (High_Byte_First, Low_Byte_First);
@@ -158,9 +162,53 @@ package Unicode.CES.Utf8 is
 ```Ada
 ```
 
-## MATRESKA
+## MATRESHKA © Vadim Godunko /≈MIT
 
 ```Ada
+package Matreshka.Internals.Unicode is
+   type Code_Unit_16 is mod 2**16;
+   type Code_Unit_32 is mod 2**32;
+   subtype Code_Point is Code_Unit_32 range 0 .. 16#10_FFFF#;
+
+package Matreshka.Internals.Unicode.Ucd is
+   type Code_Point_Sequence is array (Sequence_Index range <>) of Code_Point;
+   type Collation_Element is record
+      Primary   : Collation_Weight;
+      Secondary : Collation_Weight;
+      Trinary   : Collation_Weight;
+   end record;
+   type Decomposition_Kinds is (Canonical, Compatibility);
+   type Collation_Element_Sequence is
+      array (Sequence_Index range <>) of Collation_Element;
+
+package Matreshka.Internals.Utf16 is
+   type Utf16_String_Index is mod 2 ** 32;
+   type Utf16_String is array (Utf16_String_Index range <>) of aliased Utf16_Code_Unit;
+   function Unchecked_To_Code_Point
+    (Item     : Utf16_String;
+     Position : Utf16_String_Index)
+     return Matreshka.Internals.Unicode.Code_Point;
+  
+package Matreshka.Internals.Text_Codecs.UTF8 is
+   type UTF8_State is mod 2 ** 8;
+   type UTF8_Decoder is (...) record
+      State : UTF8_State                               := 0;
+      Code  : Matreshka.Internals.Unicode.Code_Unit_32 := 0;
+   end record;
+
+package Matreshka.Internals.Unicode.Properties is
+   function Simple_Casefold_Mapping (Code : Code_Point) return Code_Point;
+   function Simple_Lowercase_Mapping (Code : Code_Point) return Code_Point;
+   function Simple_Titlecase_Mapping (Code : Code_Point) return Code_Point;
+   function Simple_Uppercase_Mapping (Code : Code_Point) return Code_Point;
+
+package Matreshka.Internals.Unicode.Normalization is
+   procedure NFC / NFD / NFKC / NFKD
+    (Source      : not null Matreshka.Internals.Strings.Shared_String_Access;
+     Destination : in out Matreshka.Internals.Strings.Shared_String_Access);
+
+package Matreshka.Internals.Strings is
+
 ```
 
 
@@ -195,6 +243,7 @@ The most notable ones are present in:
 ## The needs
 
 * Unicode Litterals in our Ada source files
+* support of [Emoji](https://en.wikipedia.org/wiki/Emoji#Unicode_blocks)
 * File I/O with UTF8 text files
 * Console I/O with UTF8 (BSD, Linux),
 * Windows Console I/O with Win-latin1 , ... 
@@ -205,6 +254,22 @@ The most notable ones are present in:
   * Linux and BSD FS
   * 
   * Embedded systems ?
+* Converting a file (ex: from latin-1/8bits to latin2/UTF-8)
+>--The following steps are involved: (from Vadim Godunko)
+>--     Latin1 string  (contains bytes associated with code points in Latin1)
+>--       |    "use Unicode.CES.Basic_8bit.To_Utf32"
+>--       v
+>--     Utf32 latin1 string (contains code points in Latin1)
+>--       |    "Convert argument to To_Utf32 should be
+>--       v         Unicode.CCS.Iso_8859_1.Convert"
+>--     Utf32 Unicode string (contains code points in Unicode)
+>--       |    "use Unicode.CES.Utf8.From_Utf32"
+>--       v
+>--     Utf8 Unicode string (contains code points in Unicode)
+>--       |    "Convert argument to From_Utf32 should be
+>--       v         Unicode.CCS.Iso_8859_2.Convert"
+>--     Utf8 Latin2 string (contains code points in Latin2)
+
 
 ## Questions
 
