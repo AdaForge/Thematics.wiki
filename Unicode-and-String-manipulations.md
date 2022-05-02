@@ -119,58 +119,120 @@ There are three predefined string types, **String**, **Wide_String**, and **Wide
 
 #### RM§ A.3.4 The Package Characters.Conversions
 
-`package Ada.Characters.Conversions`<br>
+```Ada
+package Ada.Characters.Conversions
+```
 >    (Character, Wide_Character, Wide_Wide_Character)<br>
 >    (String, Wide_String, Wide_Wide_String)<br>
 
 A.4 String Handling
 
-`package Ada.Strings`<br>
-`package Ada.Strings.Maps`<br>
->   (String, Wide_String, Wide_Wide_String)
-
-`package Ada.Strings.Fixed`<br>
->   (String, Wide_String, Wide_Wide_String)
-
-`package Ada.Strings.Bounded`<br>
->   (String, Wide_String, Wide_Wide_String)
-
-`package Ada.Strings.Unbounded`<br>
->  (String, Wide_String, Wide_Wide_String)
-
-`package Ada.Strings.Maps.Constants`<br>
->   (String, Wide_String, Wide_Wide_String)
-
-`package Ada.Strings.Wide_Maps `<br>
-`package Ada.Strings.Wide_Wide_Maps`<br>
+```Ada
+package Ada.Strings
+package Ada.Strings.Maps
+package Ada.Strings.Fixed
+package Ada.Strings.Bounded
+package Ada.Strings.Unbounded
+package Ada.Strings.Maps.Constants
+```
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
 
 
-A.4.9 String Hashing (String, Wide_String, Wide_Wide_String)
+A.4.9 String Hashing
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
 
-A.4.10 String Comparison (String, Wide_String, Wide_Wide_String)
+A.4.10 String Comparison
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
 
 A.4.11 String Encoding
 
-`subtype UTF_String is String;`<br>
-`subtype UTF_8_String is String;`<br>
-`subtype UTF_16_Wide_String is Wide_String;`<br>
-`package Ada.Strings.UTF_Encoding`<br>
->    UTF_String/UTF_8_String/UTF_16_Wide_String
+ ```Ada
+subtype UTF_String is String;
+subtype UTF_8_String is String;
+subtype UTF_16_Wide_String is Wide_String;
+```
 
-`package Ada.Strings.UTF_Encoding.Conversions`<br>
+ ```Ada
+package Ada.Strings.UTF_Encoding
+```
+>    UTF_String / UTF_8_String / UTF_16_Wide_String
+
+```Ada
+package Ada.Strings.UTF_Encoding.Conversions
+```
 >    UTF_String  <-> UTF_8_String <-> UTF_16_Wide_String
 
-`package Ada.Strings.UTF_Encoding.Strings`<br>
->    Encode/Decode <-> UTF_String/UTF_8_String/UTF_16_Wide_String
+```Ada
+package Ada.Strings.UTF_Encoding.Strings
+```
+>    Encode/Decode <-> UTF_String / UTF_8_String / UTF_16_Wide_String
 
-`package Ada.Strings.UTF_Encoding.Wide_Strings`<br>
->    Encode/Decode <-> UTF_String/UTF_8_String/UTF_16_Wide_String
+```Ada
+package Ada.Strings.UTF_Encoding.Wide_Strings
+```
+>    Encode/Decode <-> UTF_String / UTF_8_String / UTF_16_Wide_String
 
-`package Ada.Strings.UTF_Encoding.Wide_Wide_Strings`<br>
->    Encode/Decode <-> UTF_String/UTF_8_String/UTF_16_Wide_String
+```Ada
+package Ada.Strings.UTF_Encoding.Wide_Wide_Strings
+```
+>    Encode/Decode <-> UTF_String / UTF_8_String / UTF_16_Wide_String
 
-`package Ada.Strings.Text_Buffers`<br>
->   (String, Wide_String, Wide_Wide_String)
+```Ada
+package Ada.Strings.Text_Buffers
+```
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
+
+### GNAT/GCC specific implementation
+
+[RTFM gcc-11.3.0 RM](https://gcc.gnu.org/onlinedocs/gcc-11.3.0/gnat_rm/index.html#SEC_Contents "GNAT Reference Manual")
+
+#### 11.2 [FORM Strings](https://gcc.gnu.org/onlinedocs/gcc-11.3.0/gnat_rm/FORM-Strings.html#FORM-Strings)
+
+```
+TEXT_TRANSLATION=[YES|NO|TEXT|BINARY|U8TEXT|WTEXT|U16TEXT]
+SHARED=[YES|NO]
+WCEM=[n|h|u|s|e|8|b]
+ENCODING=[UTF8|8BITS]
+```
+
+ ```Ada
+WC_Encoding_Letters : constant array (WC_Encoding_Method) of Character :=
+     [WCEM_Hex       => 'h',
+      WCEM_Upper     => 'u',
+      WCEM_Shift_JIS => 's',
+      WCEM_EUC       => 'e',
+      WCEM_UTF8      => '8',
+      WCEM_Brackets  => 'b'];
+```
+
+#### 11.5.6 [Text_IO Facilities for Unbounded Strings](https://gcc.gnu.org/onlinedocs/gcc-11.3.0/gnat_rm/Text_005fIO-Facilities-for-Unbounded-Strings.html#Text_005fIO-Facilities-for-Unbounded-Strings)
+
+```Ada
+package Ada.Strings.Unbounded.Text_IO
+```
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
+
+ ```Ada
+function Get_Line (File : File_Type) return Unbounded_String
+```
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
+
+```Ada
+procedure Put (File : File_Type; U : Unbounded_String)
+```
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
+
+ ```Ada
+procedure Put_Line (File : File_Type; U : Unbounded_String)
+```
+> all with `String`, `Wide_String`, `Wide_Wide_String` variants
+
 
 ### GNAT/GCC Additional Libraries
 
+```Ada
+package GNAT.Decode_UTF8_String
+package GNAT.Encode_UTF8_String
+package GNAT.UTF_32 renames System.UTF_32
+package GNAT.UTF_8_Spelling_Checker
+```
