@@ -9,30 +9,143 @@ All about «Strings» for I/O - input and output - with the *real* world.
 ## Ada Language and Standard Libraries
 
 ```Ada
+type String is array(Positive range <>) of Character;
+type Wide_String is array(Positive range <>) of Wide_Character;
+type Wide_Wide_String is array(Positive range <>) of Wide_Wide_Character;
+
+type Bounded_String is private;
+type Bounded_Wide_String is private;
+type Bounded_Wide_Wide_String is private;
+
+type Unbounded_String is private;
+type Unbounded_Wide_String is private;
+type Unbounded_Wide_Wide_String is private;
+
 subtype UTF_String is String;
 subtype UTF_8_String is String;
 subtype UTF_16_Wide_String is Wide_String;
 ```
 
-## GNAT standard libraries extensions
+## GNAT standard libraries extensions /LGPL3
 
 ```Ada
 type UTF_32 is range 0 .. 16#7FFF_FFFF#
 --  So far, the only defined character codes are in 0 .. 16#01_FFFF#
 
-package Ada.Wide_Wide_Characters.Unicode is
--- folding functions as defined by section 1 of ISO/IEC 10646:2003
-function To_Lower_Case
-     (U : Wide_Wide_Character) return Wide_Wide_Character;
-function To_Upper_Case
-     (U : Wide_Wide_Character) return Wide_Wide_Character;
 
-package Ada.Strings.Wide_Wide_Unbounded.Wide_Wide_Text_IO is
--- with optional argument File : Ada.Wide_Wide_Text_IO.File_Type;
-   function  Get_Line return Unbounded_Wide_Wide_String;
-   procedure Get_Line (Item : out Unbounded_Wide_Wide_String);
-   procedure Put (U : Unbounded_Wide_Wide_String);
-   procedure Put_Line (U    : Unbounded_Wide_Wide_String);
+## dak_simple_components © Dmitry A. Kazakov
+
+```Ada
+package Strings_Edit.UTF8.Map is
+   type Unicode_Set is (...) record
+      Ptr : Code_Points_List_Ptr;
+   end record;
+
+   type Code_Points_List (Size : Positive) is (...) record
+      Use_Count : Natural := 1;
+      Length    : Natural := 0;
+      Indicator : Unicode_Indicator_Function;
+      Ranges    : Code_Points_Ranges (1..Size);
+   end record;
+
+   procedure Get
+             (  Source  : String;
+                Pointer : in out Integer;
+                Blanks  : Unicode_Set
+             );
+   function Value
+            (  Map     : Unicode_Mapping;
+               Element : Character
+            )  return UTF8_Code_Point;
+   function Value
+            (  Map     : Unicode_Mapping;
+               Element : Wide_Character
+            )  return UTF8_Code_Point;
+   function Value
+            (  Map     : Unicode_Mapping;
+               Element : UTF8_Code_Point
+            )  return UTF8_Code_Point;
+   function To_Domain (Map : Unicode_Mapping) return String;
+   function To_Mapping (From, To : String) return Unicode_Mapping;
+
+```
+
+## aicwl -- Ada Industrial Control Widgets Library © Dmitry A. Kazakov /LGPL2
+## UXString  © Dmitry A. Kazakov  /LGPL2
+
+
+```Ada
+package Strings_Edit.UTF8 is
+   type Code_Point is mod 2**32;
+   subtype UTF8_Code_Point is Code_Point range 0..16#10FFFF#;
+
+   procedure Get
+             (  Source  : String;
+                Pointer : in out Integer;
+                Value   : out UTF8_Code_Point
+             );
+   procedure Put
+             (  Destination : in out String;
+                Pointer     : in out Integer;
+                Value       : UTF8_Code_Point
+             );
+   function Image (Value : UTF8_Code_Point) return String;
+
+```
+
+## gwindows/gnavi © ACT-Europe /LGPL2 
+
+```Ada
+package Unicode.CES is
+   subtype Byte_Sequence is String;
+   type Byte_Order is (High_Byte_First, Low_Byte_First);
+   type Bom_Type is
+     (Utf8_All, Utf16_LE, Utf16_BE, Utf32_LE, Utf32_BE, Ucs4_BE, Ucs4_LE, Ucs4_2143, Ucs4_3412, Unknown);
+   type Read_Function is access
+     procedure (Str   : Byte_Sequence;
+                Index : in out Positive;
+                Char  : out Unicode_Char);
+   type Encode_Function is access
+   procedure (Char   : Unicode_Char;
+              Output : in out Byte_Sequence;
+              Index  : in out Natural);
+
+package Unicode.CES.Utf32 is
+   subtype Utf32_String is String;
+   subtype Utf32_LE_String is Utf32_String;
+   subtype Utf32_BE_String is Utf32_String;
+   procedure Encode
+     (Char   : Unicode_Char;
+      Output : in out Byte_Sequence;
+      Index  : in out Natural);
+  procedure Read
+     (Str   : Utf32_LE_String;
+      Index : in out Positive;
+      Char  : out Unicode_Char);
+
+package Unicode.CES.Utf8 is
+   subtype Utf8_String is String;
+   procedure Encode
+     (Char   : Unicode_Char;
+      Output : in out Byte_Sequence;
+      Index  : in out Natural);
+   procedure Read
+     (Str   : Utf8_String;
+      Index : in out Positive;
+      Char  : out Unicode_Char);
+   function From_Utf32 (Str : Unicode.CES.Utf32.Utf32_LE_String)
+      return Utf8_String;
+   function To_Utf32 (Str : Utf8_String)
+      return Unicode.CES.Utf32.Utf32_LE_String;
+   function To_Unicode_LE
+     (Str   : Utf8_String;
+      Cs    : Unicode.CCS.Character_Set := Unicode.CCS.Unicode_Character_Set;
+      Order : Byte_Order := Default_Byte_Order) return Utf8_String;
+   function To_CS
+     (Str   : Utf8_String;
+      Cs    : Unicode.CCS.Character_Set := Unicode.CCS.Unicode_Character_Set;
+      Order : Byte_Order := Default_Byte_Order) 
+      return Utf8_String;
 ```
 
 ## AdaCore GNATCOLL
@@ -50,10 +163,6 @@ package Ada.Strings.Wide_Wide_Unbounded.Wide_Wide_Text_IO is
 ```Ada
 ```
 
-## UXString
-
-```Ada
-```
 
 ---
 
@@ -236,6 +345,23 @@ package Ada.Strings.UTF_Encoding.Wide_Wide_Strings
 package Ada.Strings.Text_Buffers
 ```
 > all with `String`, `Wide_String`, `Wide_Wide_String` variants
+
+```Ada
+package Ada.Wide_Wide_Characters.Unicode is
+-- folding functions as defined by section 1 of ISO/IEC 10646:2003
+function To_Lower_Case
+     (U : Wide_Wide_Character) return Wide_Wide_Character;
+function To_Upper_Case
+     (U : Wide_Wide_Character) return Wide_Wide_Character;
+
+package Ada.Strings.Wide_Wide_Unbounded.Wide_Wide_Text_IO is
+-- with optional argument File : Ada.Wide_Wide_Text_IO.File_Type;
+   function  Get_Line return Unbounded_Wide_Wide_String;
+   procedure Get_Line (Item : out Unbounded_Wide_Wide_String);
+   procedure Put (U : Unbounded_Wide_Wide_String);
+   procedure Put_Line (U    : Unbounded_Wide_Wide_String);
+```
+
 
 ### GNAT/GCC specific implementation
 
