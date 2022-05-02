@@ -6,14 +6,16 @@ All about «Strings» for I/O - input and output - with the *real* world.
 
 # Short Story
 
-== Ada Language and Standard Libraries
+## Ada Language and Standard Libraries
+
 ```Ada
 subtype UTF_String is String;
 subtype UTF_8_String is String;
 subtype UTF_16_Wide_String is Wide_String;
 ```
 
-== GNAT standard libraries extensions
+## GNAT standard libraries extensions
+
 ```Ada
 type UTF_32 is range 0 .. 16#7FFF_FFFF#
 --  So far, the only defined character codes are in 0 .. 16#01_FFFF#
@@ -32,16 +34,24 @@ package Ada.Strings.Wide_Wide_Unbounded.Wide_Wide_Text_IO is
    procedure Put (U : Unbounded_Wide_Wide_String);
    procedure Put_Line (U    : Unbounded_Wide_Wide_String);
 ```
-== AdaCore GNATCOLL
+
+## AdaCore GNATCOLL
+
 ```Ada
 ```
-* MATRESKA
+
+## GNOGA
+
 ```Ada
 ```
-* GNOGA
+
+## MATRESKA
+
 ```Ada
 ```
-* UXString
+
+## UXString
+
 ```Ada
 ```
 
