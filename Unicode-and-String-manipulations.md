@@ -330,7 +330,7 @@ There are a lot of (Open Source) libraries aiming to manipulate «Strings» with
 The most notable ones are present in:
 
 * GNAT standard libraries extensions
-* AdaCore GNATCOLL
+* AdaCore VSS
 * MATRESHKA
 * GNOGA
 * UXString
@@ -390,7 +390,9 @@ The most notable ones are present in:
 
 * [Grapheme](https://en.wikipedia.org/wiki/Grapheme) : smallest functional unit of a writing system. A specific shape that represents any particular grapheme in a specific typeface is called a *glyph*
 * [Glyph](https://en.wikipedia.org/wiki/Glyph) : graphical representation of a *Grapheme* (Cf. Type face)
-* [Code Points](https://en.wikipedia.org/wiki/Code_point) : Code points usually represent a single grapheme
+* [Code Points](https://en.wikipedia.org/wiki/Code_point) : Code points usually represent a single grapheme; ranges from 0 to 0x10FFFF
+* Unicode scalars: same as code points except the 2,048 surrogate code points in the range 0xD800 to 0xDFFF (used by the UTF-16 encoding to represent code points greater than 65,535)
+* extended grapheme cluster: consists of one or more Unicode scalars.
  * Naming of characters
  * [Character Foldings](http://www.unicode.org/L2/L2000/00261-tr25-0d1.html) : Accent folding, Case folding, Final forms folding, Kana folding, Width folding
  * UCS Sequence Identifiers
