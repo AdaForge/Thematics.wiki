@@ -76,7 +76,7 @@ offers `Convert`, `Encode`, `Decode` functions with UTF_String / TF_8_String / U
 * switch for CHARACTER_LITERALs
   * `-gnatW` postfixed with one of `h`, `u`, `s`, `e`, `8`, or `b` Specifies the method of encoding for wide characters
 * switch for IDENTIFIERs
-  * `-gnati` postfixed with one of `1` `2` `3` `4` `8` `9` `p` `f` `n` `w`
+  * `-gnati` postfixed with one of `1` `2` `3` `4` `5` `8` `9` `p` `f` `n` `w`
     * i.e Latin-[1,2,3,4,5,9=15] , `p`=IBMPC 437, `8`=IBMPC 850
     * `f`=Full upper-half allowed
     * `h`=No upper-half allowed
