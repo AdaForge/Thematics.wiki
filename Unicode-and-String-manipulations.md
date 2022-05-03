@@ -59,7 +59,7 @@ offers `Convert`, `Encode`, `Decode` functions with UTF_String / TF_8_String / U
 * **String literals** (with graphemes outside the Latin-1 character set) are UTF-32 encoded in Wide_Wide_String
 * **Identifiers** *may* be UTF-32 encoded, albeit GNAT compiler recognizes the Latin-1 character set in source program identifiers
 
-### Specific GNAT extensions](https://gcc.gnu.org/onlinedocs/gcc-11.3.0/gnat_rm/Pragma-Wide_005fCharacter_005fEncoding.html#Pragma-Wide_005fCharacter_005fEncoding)
+### [Specific GNAT extensions](https://gcc.gnu.org/onlinedocs/gcc-11.3.0/gnat_rm/Pragma-Wide_005fCharacter_005fEncoding.html#Pragma-Wide_005fCharacter_005fEncoding "pragma Wide_Character_Encoding")
 
   * `pragma Wide_Character_Encoding (...);`
     * for CHARACTER_LITERAL, use one of `h`, `u`, `s`, `e`, `8`, or `b`
@@ -71,7 +71,7 @@ offers `Convert`, `Encode`, `Decode` functions with UTF_String / TF_8_String / U
       * `b` Brackets encoding only (default value)
     * for IDENTIFIERs, use one of `HEX`, `UPPER`, `SHIFT_JIS`, `EUC`, `UTF8`, or `BRACKETS`.
 
-### At the [GNAT compiler level](https://gcc.gnu.org/onlinedocs/gcc-11.3.0/gnat_ugn/Alphabetical-List-of-All-Switches.html#Alphabetical-List-of-All-Switches)
+### At the [GNAT compiler](https://gcc.gnu.org/onlinedocs/gcc-11.3.0/gnat_ugn/Alphabetical-List-of-All-Switches.html#Alphabetical-List-of-All-Switches "switches") level
 
 * switch for CHARACTER_LITERALs
   * `-gnatW` postfixed with one of `h`, `u`, `s`, `e`, `8`, or `b` Specifies the method of encoding for wide characters
