@@ -38,6 +38,13 @@ The most notable ones are present in:
 * [XMLada](https://github.com/AdaForge/Thematics/blob/main/UTF8-Unicode-UCS/Lib_Analysis.md)
 * ...
 
+## Back to the basics
+
+[UNICODE home page](https://home.unicode.org)
+[Unicode® Technical Site](https://unicode.org/main.html)
+[Unicode Basics](https://github.com/unicode-org/icu/blob/main/docs/userguide/icu/unicode.md)
+
+
 ## What we have
 
 ### Ada language definitions
@@ -134,11 +141,6 @@ package Naming is
 
 * [Swift](https://developer.apple.com/documentation/swift/string "Apple Developer Documentation")
  ** see [Topics](https://developer.apple.com/documentation/swift/string#topics) for the conversion functions
-
-## Back to the basics
-
-[UNICODE home page](https://home.unicode.org)
-[Unicode® Technical Site](https://unicode.org/main.html)
 
 ### Vocabulary
 
